@@ -134,9 +134,17 @@
         }
 
         /* Light Mode: Disable 3D effects, backdrop-filter translucency, and fix hover contrast */
-        [data-theme="light"] #canvas-container,
-        [data-theme="light"] .bg-noise {
+        /* Disable 3D particle canvas & noise in all themes for an executive minimal look */
+        #canvas-container,
+        .bg-noise {
             display: none !important;
+        }
+        body {
+            background-image: radial-gradient(circle at 15% 15%, rgba(136, 19, 55, 0.16) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(159, 18, 57, 0.12) 0%, transparent 45%);
+        }
+        [data-theme="light"] body {
+            background-image: none;
         }
         [data-theme="light"] .content-section {
             background: #fdf8f9 !important;
@@ -684,22 +692,20 @@
                         border-color 0.3s ease, 
                         background 0.3s ease;
             box-shadow: var(--shadow-card);
-            transform-style: preserve-3d;
-            perspective: 1000px;
             position: relative;
             overflow: hidden;
         }
         .card::before {
             content: ''; position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
             pointer-events: none;
-            opacity: 0.5;
+            opacity: 0.4;
             transition: opacity 0.3s;
         }
         .card:hover {
-            transform: translateY(-8px) scale(1.01) rotateX(2deg) rotateY(-1deg);
+            transform: translateY(-4px);
             border-color: var(--border-hover);
-            box-shadow: var(--shadow-3d), 0 0 25px rgba(0, 242, 254, 0.15);
+            box-shadow: var(--shadow-3d), var(--shadow-cyan);
             background: var(--bg-card-hover);
         }
         .card:hover::before { opacity: 1; }
@@ -1988,11 +1994,10 @@
                         <div class="project-eyebrow">Machine Learning &amp; Digital Forensics</div>
                         <h3>Optimized Framework for Deleted File Recovery</h3>
                         <p>
-                            Combines signature-based file carving with a supervised Random Forest classifier trained on FAT32, NTFS, and EXT4 disk structures. Uses scikit-learn, Pandas, and NumPy to distinguish recoverable file fragments from noise, outperforming pure signature matching in a standalone Windows application.
+                            Combines signature-based file carving with a supervised Random Forest classifier trained on FAT32, NTFS, and EXT4 disk structures. Uses Pandas and NumPy to distinguish recoverable file fragments from noise, outperforming pure signature matching in a standalone Windows application.
                         </p>
                         <div class="tags" style="margin-top:1.25rem;">
                             <span class="tag cyan">Python</span>
-                            <span class="tag cyan">scikit-learn</span>
                             <span class="tag cyan">Random Forest</span>
                             <span class="tag cyan">Pandas &amp; NumPy</span>
                             <span class="tag cyan">FAT32 / NTFS / EXT4</span>
@@ -2421,7 +2426,7 @@
                 <div class="contact-card">
                     <!-- Instant WhatsApp Outreach -->
                     <div class="whatsapp-cta-box" style="margin-bottom:1.75rem; text-align:center;">
-                        <a href="https://wa.me/886916060187?text=Hello%20Rahul,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity%20/%20collaboration." target="_blank" rel="noopener noreferrer" class="whatsapp-direct-btn">
+                        <a href="https://wa.me/919965470187?text=Hello%20Rahul,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity%20/%20collaboration." target="_blank" rel="noopener noreferrer" class="whatsapp-direct-btn">
                             <i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i>
                             <span>Chat Directly via WhatsApp</span>
                         </a>
@@ -2434,7 +2439,7 @@
                     </div>
                     <div class="contact-item">
                         <span class="contact-item-label">Mobile / WhatsApp</span>
-                        <a href="https://wa.me/886916060187?text=Hello%20Rahul,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">+886 916 060 187</a>
+                        <a href="https://wa.me/919965470187?text=Hello%20Rahul,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">+91 99654 70187</a>
                     </div>
 
                     <div class="contact-socials">
@@ -2682,8 +2687,7 @@
         scene.add(linesMesh);
 
         function animate() {
-            requestAnimationFrame(animate);
-            if (document.documentElement.getAttribute('data-theme') === 'light') return;
+            return;
 
             targetX = mouseX * 0.04;
             targetY = mouseY * 0.04;
