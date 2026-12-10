@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul (桑臨安) Sangaramahalingam | Software Developer &amp; Cybersecurity Researcher</title>
-    <meta name="description" content="Portfolio of Rahul (桑臨安) Sangaramahalingam - Computer Science Engineer, Software Developer, and Cybersecurity Researcher building practical, scalable, and secure technology.">
+    <title>Rahul (桑臨安) S | AI/ML &amp; Cybersecurity Researcher</title>
+    <meta name="description" content="Portfolio of Rahul (桑臨安) S - Computer Science Engineer, AI/ML &amp; Cybersecurity Researcher at NSYSU, Kaohsiung, Taiwan.">
     <meta name="theme-color" content="#0b0f19">
     <link rel="icon" type="image/png" href="cyber_icon.png">
-    <meta property="og:title" content="Rahul (桑臨安) Sangaramahalingam | Software Developer &amp; Cybersecurity Researcher">
+    <meta property="og:title" content="Rahul (桑臨安) S | AI/ML &amp; Cybersecurity Researcher">
     <meta property="og:description" content="Computer Science Engineer specializing in software engineering, cybersecurity, mobile development, and AI research.">
 
     <!-- Google Fonts: Syne (Futuristic Display Headings), Plus Jakarta Sans & Fira Code -->
@@ -1296,14 +1296,82 @@
         }
 
         /* === RESPONSIVE === */
+        html, body { overflow-x: hidden; }
+        .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 38px; height: 38px;
+            border-radius: 8px;
+            align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+        [data-theme="light"] .mobile-menu-btn {
+            background: #fdf2f4;
+            color: #881337;
+            border-color: #e5c5ce;
+        }
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: 66px; left: 0; right: 0;
+            background: var(--bg-nav);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5% 1.25rem;
+            z-index: 99;
+            flex-direction: column;
+            gap: 0.5rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        [data-theme="light"] .mobile-drawer {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: none;
+            box-shadow: 0 10px 24px rgba(136, 19, 55, 0.12);
+        }
+        .mobile-drawer.open { display: flex; }
+        .mobile-drawer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .mobile-drawer a:hover {
+            color: var(--cyan);
+            background: rgba(225, 29, 72, 0.08);
+            border-color: var(--border);
+        }
+        [data-theme="light"] .mobile-drawer a:hover {
+            background: #fdf2f4;
+            color: #881337;
+        }
         @media (max-width: 900px) {
-            .grid-2  { grid-template-columns: 1fr; }
-            .grid-3  { grid-template-columns: 1fr; }
-            .hero-name { font-size: clamp(2.5rem, 10vw, 4rem); }
-            .section-title { font-size: 2rem; }
+            section { padding: 4.5rem 4% 1.5rem; }
+            .grid-2  { grid-template-columns: 1fr; gap: 1.25rem; }
+            .grid-3  { grid-template-columns: 1fr; gap: 1.25rem; }
+            .about-stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0.75rem !important; }
+            .hero-name { font-size: clamp(2rem, 7.5vw, 3.6rem); line-height: 1.1; }
+            .hero-subtitle { font-size: 0.95rem; line-height: 1.55; }
+            .section-title { font-size: 1.85rem; }
             .nav-links { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
+            .nav-cta { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
+            .nav-logo { font-size: 1.05rem; }
             .project-featured-inner { grid-template-columns: 1fr; }
-            .contact-item { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+            .card, .pcard, .skill-glass-card, .pub-card-interactive, .spoken-languages-bar, .contact-card { padding: 1.35rem; }
+            .contact-item { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+            .contact-socials { flex-wrap: wrap; gap: 0.75rem; }
+            .whatsapp-direct-btn { width: 100%; padding: 0.85rem 1rem; font-size: 0.9rem; }
+            .footer-status-pill { white-space: normal; text-align: center; line-height: 1.4; }
         }
     
         /* === ENHANCED GLASSMORPHY, SYMMETRY & INTERACTIVE STYLES === */
@@ -1748,19 +1816,36 @@
             <a href="#whereabouts">Whereabouts</a>
             <a href="#references">References</a>
             <a href="Rahul_CV_Portfolio.pdf" target="_blank" class="btn-resume"><i class="fa-solid fa-download"></i> Download CV</a>
+        </div>
+        <div class="nav-actions">
             <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Navigation Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a href="#contact" class="nav-cta">Contact</a>
         </div>
-        <a href="#contact" class="nav-cta">Contact</a>
     </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+        <a href="#about">About</a>
+        <a href="#publications">Research Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Technical Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#whereabouts">Whereabouts</a>
+        <a href="#references">References</a>
+        <a href="Rahul_CV_Portfolio.pdf" target="_blank" style="color:var(--cyan); font-weight:700;"><i class="fa-solid fa-download"></i> Download CV</a>
+    </div>
 
     <!-- Hero Section -->
     <section id="hero">
         <div class="hero-container">
             <div class="hero-inner">
                 <div class="hero-badge"><i class="fa-solid fa-bolt" style="color:var(--rose-light); margin-right:6px;"></i> Available for Internships &amp; Collaborations</div>
-                <h1 class="hero-name">Rahul (桑臨安) <span>Sangaramahalingam</span></h1>
+                <h1 class="hero-name">Rahul (桑臨安) <span>S</span></h1>
                 <p class="hero-subtitle">M.S. Student at NSYSU, Kaohsiung &nbsp;·&nbsp; AI/ML &amp; Cybersecurity Researcher &nbsp;·&nbsp; B.Tech CSE (Completed)</p>
                 <p class="hero-desc">
                     Computer Science graduate (B.Tech CSE) and M.S. student at National Sun Yat-sen University in Kaohsiung, Taiwan. I build AI-integrated applications, machine learning models, and practical security tools backed by four peer-reviewed publications.
@@ -1791,14 +1876,14 @@
             <div class="grid-2">
                 <div class="about-text card reveal">
                     <p>
-                        I'm Rahul Sangaramahalingam, a curious developer who enjoys understanding how things work, solving problems, and building things that make a difference. I have a particular interest in cybersecurity and software development, where I find the challenge of creating technology that is both useful and secure especially rewarding.
+                        I'm Rahul S, a curious developer who enjoys understanding how things work, solving problems, and building things that make a difference. I have a particular interest in cybersecurity and software development, where I find the challenge of creating technology that is both useful and secure especially rewarding.
                     </p>
                     <p>
                         I believe in learning by doing, questioning what I know, and constantly pushing myself to explore beyond my comfort zone. For me, technology is not just about writing code; it's about curiosity, creativity, and turning ideas into something meaningful.
                     </p>
                 </div>
 
-                <div class="grid-2" style="gap:1rem;">
+                <div class="grid-2 about-stats-grid" style="gap:1rem;">
                     <div class="card stat-card reveal">
                         <div class="stat-num indigo">8.29</div>
                         <div class="stat-label">B.Tech CSE (Completed)</div>
@@ -1828,7 +1913,7 @@
                 <div class="card" style="border-left: 3px solid var(--violet);">
                     <div class="global-badge">🇹🇼 Semester Exchange</div>
                     <h3 style="font-family:var(--font-heading); font-size:1.3rem; font-weight:700; color:var(--text-primary); margin-bottom:0.35rem;">National Chung Cheng University</h3>
-                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Taiwan &nbsp;·&nbsp; Sep 2024 - Jan 2025</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Taiwan &nbsp;·&nbsp; Sep 2024 - Jan 2025 &nbsp;·&nbsp; ID: ccu413410905</p>
                     <span class="tag violet" style="margin-bottom:1rem; display:inline-block;">Final Score: 87.0%</span>
                     <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.75;">
                         Selected for a highly competitive semester exchange program that broadened my global perspective,
@@ -1861,7 +1946,7 @@
                     </div>
                     <h4 class="timeline-title">M.S. in Computer Science &amp; Engineering</h4>
                     <div class="timeline-org">National Sun Yat-sen University (NSYSU), Taiwan</div>
-                    <div class="timeline-meta" style="color:var(--cyan-light);">Institute of Computer Science &amp; Engineering</div>
+                    <div class="timeline-meta" style="color:var(--cyan-light);">Institute of Computer Science &amp; Engineering &nbsp;·&nbsp; ID: M153040106</div>
                     <p style="font-size:0.875rem; color:var(--text-secondary); margin-top:0.6rem; line-height:1.6;">Coursework includes Cryptography, Network Security, and Threat Intelligence.</p>
                 </div>
 
@@ -1885,7 +1970,7 @@
                     </div>
                     <h4 class="timeline-title">Computer Science Semester Exchange</h4>
                     <div class="timeline-org">National Chung Cheng University (CCU), Taiwan</div>
-                    <div class="timeline-meta" style="color:var(--violet-light);">Overall Score: 87.0%</div>
+                    <div class="timeline-meta" style="color:var(--violet-light);">Overall Score: 87.0% &nbsp;·&nbsp; ID: ccu413410905</div>
                     <p style="font-size:0.875rem; color:var(--text-secondary); margin-top:0.6rem; line-height:1.6;">Courses: System &amp; Software Security, Computer Networks, Chinese for Beginners (93/100).</p>
                 </div>
 
@@ -2324,7 +2409,7 @@
 
                     <div class="wb-program-title">Master of Science (M.S.)</div>
                     <div class="wb-university">🇹🇼 National Sun Yat-sen University (NSYSU)</div>
-                    <div class="wb-dept">Institute of Computer Science and Engineering &nbsp;·&nbsp; Kaohsiung, Taiwan</div>
+                    <div class="wb-dept">Institute of Computer Science and Engineering &nbsp;·&nbsp; Kaohsiung, Taiwan &nbsp;·&nbsp; ID: M153040106</div>
 
                     <div class="wb-info-grid">
                         <div class="wb-info-item">
@@ -2463,7 +2548,7 @@
                 <div class="footer-seal">
                     <div class="seal-icon"><i class="fa-solid fa-shield-halved"></i></div>
                     <div class="seal-text">
-                        <div class="seal-title">Rahul (桑臨安) Sangaramahalingam</div>
+                        <div class="seal-title">Rahul (桑臨安) S</div>
                         <div class="seal-sub">Institute of Computer Science and Engineering &nbsp;·&nbsp; NSYSU Taiwan</div>
                     </div>
                 </div>
@@ -2478,7 +2563,7 @@
             </div>
             <div class="footer-bottom-line">
                 <span>Designed &amp; Maintained with Mathematical Rigor &amp; Cyber Precision</span>
-                <span>&copy; 2026 Rahul Sangaramahalingam. All Rights Reserved.</span>
+                <span>&copy; 2026 Rahul S. All Rights Reserved.</span>
             </div>
         </footer>
 
@@ -2568,6 +2653,23 @@
                 const newTheme = currentTheme === 'light' ? 'dark' : 'light';
                 setTheme(newTheme);
             });
+
+            // Mobile Navigation Drawer
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            if (mobileMenuBtn && mobileDrawer) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.toggle('open');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.className = mobileDrawer.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+                });
+                mobileDrawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileDrawer.classList.remove('open');
+                        mobileMenuBtn.querySelector('i').className = 'fa-solid fa-bars';
+                    });
+                });
+            }
 
             // Navbar scroll style
             const nav = document.getElementById('navbar');
