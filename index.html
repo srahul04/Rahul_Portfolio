@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rahul (桑臨安) S | AI/ML &amp; Cybersecurity Researcher</title>
     <meta name="description" content="Portfolio of Rahul (桑臨安) S - Computer Science Engineer, AI/ML &amp; Cybersecurity Researcher at NSYSU, Kaohsiung, Taiwan.">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" type="image/png" href="cyber_icon.png">
     <meta property="og:title" content="Rahul (桑臨安) S | AI/ML &amp; Cybersecurity Researcher">
     <meta property="og:description" content="Computer Science Engineer specializing in software engineering, cybersecurity, mobile development, and AI research.">
@@ -181,12 +181,49 @@
             box-shadow: 0 8px 24px rgba(136, 19, 55, 0.14) !important;
         }
         [data-theme="light"] .hero-portrait-card {
-            box-shadow: 0 12px 30px rgba(136, 19, 55, 0.18) !important;
+            box-shadow: 0 18px 40px rgba(136, 19, 55, 0.14), 0 0 0 6px rgba(136, 19, 55, 0.06) !important;
             border: 2px solid #881337 !important;
         }
         [data-theme="light"] .hero-portrait-card:hover {
-            transform: none !important;
-            box-shadow: 0 14px 34px rgba(136, 19, 55, 0.25) !important;
+            transform: translateY(-4px) !important;
+            box-shadow: 0 22px 48px rgba(136, 19, 55, 0.2), 0 0 0 8px rgba(136, 19, 55, 0.09) !important;
+        }
+        [data-theme="light"] .hero-badge {
+            background: linear-gradient(135deg, #fff5f7, #fdf2f4) !important;
+            border: 1px solid #d49aa9 !important;
+            color: #881337 !important;
+            box-shadow: 0 4px 14px rgba(136, 19, 55, 0.08) !important;
+        }
+        [data-theme="light"] .hero-name span {
+            background: linear-gradient(120deg, #881337 0%, #be123c 50%, #881337 100%) !important;
+            background-size: 200% auto !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            animation: burgundyShimmer 5s linear infinite !important;
+        }
+        [data-theme="light"] .btn-primary {
+            background: linear-gradient(135deg, #881337, #9f1239) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 22px rgba(136, 19, 55, 0.24) !important;
+        }
+        [data-theme="light"] .btn-primary:hover {
+            background: linear-gradient(135deg, #6b0f2b, #881337) !important;
+            box-shadow: 0 12px 28px rgba(136, 19, 55, 0.32) !important;
+        }
+        [data-theme="light"] .btn-outline {
+            border-color: #881337 !important;
+            color: #881337 !important;
+            background: #ffffff !important;
+        }
+        [data-theme="light"] .btn-outline:hover {
+            background: #881337 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="light"] .section-eyebrow {
+            color: #881337 !important;
+        }
+        [data-theme="light"] .section-eyebrow::before {
+            background: #881337 !important;
         }
         [data-theme="light"] .hero-portrait-overlay {
             background: linear-gradient(180deg, transparent 65%, rgba(76, 5, 25, 0.45) 100%) !important;
@@ -1761,6 +1798,132 @@
             font-size: 0.78rem;
             color: var(--text-muted);
         }
+
+        /* === FAMOUS HEADER & MAIN PART ANIMATIONS + TACTILE CURSOR EFFECT === */
+        @keyframes burgundyShimmer {
+            0%   { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes heroFadeUp {
+            0%   { opacity: 0; transform: translateY(22px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes badgeSweep {
+            0%   { left: -120%; }
+            50%  { left: 130%; }
+            100% { left: 130%; }
+        }
+        .hero-badge {
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+        }
+        .hero-badge::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-20deg);
+            animation: badgeSweep 4.5s ease-in-out infinite;
+        }
+        .hero-name {
+            opacity: 0;
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+        .hero-subtitle {
+            opacity: 0;
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+        }
+        .hero-desc {
+            opacity: 0;
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
+        }
+        .hero-cta-group {
+            opacity: 0;
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.54s forwards;
+        }
+        .hero-portrait-wrapper {
+            opacity: 0;
+            animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+        }
+
+        /* Editorial Navbar Underline Sweep */
+        .nav-links a:not(.btn-resume) {
+            position: relative;
+        }
+        .nav-links a:not(.btn-resume)::after {
+            content: '';
+            position: absolute;
+            left: 0.85rem; right: 0.85rem; bottom: 4px;
+            height: 2px;
+            background: var(--cyan);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 99px;
+        }
+        .nav-links a:not(.btn-resume):hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Snappy Cursor Aura & Tactile Ring (< 1s response) */
+        #cursor-aura {
+            position: fixed;
+            width: 240px; height: 240px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(225, 29, 72, 0.14) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        [data-theme="light"] #cursor-aura {
+            background: radial-gradient(circle, rgba(136, 19, 55, 0.09) 0%, transparent 70%);
+        }
+        #cursor-ring {
+            position: fixed;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(251, 113, 133, 0.65);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.22s ease,
+                        background 0.22s ease,
+                        opacity 0.22s ease;
+        }
+        [data-theme="light"] #cursor-ring {
+            border-color: rgba(136, 19, 55, 0.6);
+        }
+        #cursor-ring.is-active {
+            transform: translate(-50%, -50%) scale(1.65);
+            background: rgba(136, 19, 55, 0.08);
+            border-color: var(--cyan);
+        }
+        #cursor-ring.is-clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+        @keyframes cursorTapPulse {
+            0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+        }
+        .cursor-tap-ripple {
+            position: fixed;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--cyan);
+            pointer-events: none;
+            z-index: 9999;
+            animation: cursorTapPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @media (hover: none), (pointer: coarse) {
+            #cursor-aura, #cursor-ring, .cursor-tap-ripple { display: none !important; }
+        }
         @media (max-width: 900px) {
             .footer-inner {
                 grid-template-columns: 1fr;
@@ -1784,6 +1947,9 @@
 </head>
 
 <body>
+    <!-- Cursor Tactile Aura & Ring -->
+    <div id="cursor-aura"></div>
+    <div id="cursor-ring"></div>
 
     <!-- Scroll Progress -->
     <div id="scroll-progress"></div>
@@ -2626,10 +2792,9 @@
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeIcon = themeToggleBtn.querySelector('i');
             
-            // Check system preference or saved theme
+            // Check saved theme (default to Light Theme)
             const savedTheme = localStorage.getItem('theme');
-            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-            const initialTheme = savedTheme || (systemPrefersLight ? 'light' : 'dark');
+            const initialTheme = savedTheme || 'light';
             
             function setTheme(theme) {
                 document.documentElement.setAttribute('data-theme', theme);
@@ -2693,6 +2858,51 @@
                     slideIndex = (slideIndex + 1) % slides.length;
                     slides[slideIndex].classList.add('active');
                 }, 2000);
+            }
+
+            // Snappy Cursor Effect (< 1s response)
+            const aura = document.getElementById('cursor-aura');
+            const ring = document.getElementById('cursor-ring');
+            if (aura && ring && window.matchMedia('(hover: hover)').matches) {
+                let cx = -100, cy = -100, rx = -100, ry = -100;
+                document.addEventListener('mousemove', e => {
+                    cx = e.clientX;
+                    cy = e.clientY;
+                    aura.style.left = cx + 'px';
+                    aura.style.top = cy + 'px';
+                    aura.style.opacity = '1';
+                    ring.style.opacity = '1';
+                });
+                document.addEventListener('mouseleave', () => {
+                    aura.style.opacity = '0';
+                    ring.style.opacity = '0';
+                });
+                (function trackRing() {
+                    rx += (cx - rx) * 0.25;
+                    ry += (cy - ry) * 0.25;
+                    ring.style.left = rx + 'px';
+                    ring.style.top = ry + 'px';
+                    requestAnimationFrame(trackRing);
+                })();
+                const interactiveSelector = 'a, button, .card, .pcard, .skill-glass-card, .pub-card-interactive, .academic-card-box, .tag, .pcard-tag';
+                document.addEventListener('mouseover', e => {
+                    if (e.target.closest(interactiveSelector)) ring.classList.add('is-active');
+                });
+                document.addEventListener('mouseout', e => {
+                    if (e.target.closest(interactiveSelector)) ring.classList.remove('is-active');
+                });
+                document.addEventListener('mousedown', e => {
+                    ring.classList.add('is-clicking');
+                    const ripple = document.createElement('div');
+                    ripple.className = 'cursor-tap-ripple';
+                    ripple.style.left = e.clientX + 'px';
+                    ripple.style.top = e.clientY + 'px';
+                    document.body.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 500);
+                });
+                document.addEventListener('mouseup', () => {
+                    ring.classList.remove('is-clicking');
+                });
             }
         });
 
