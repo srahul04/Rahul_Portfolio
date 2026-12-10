@@ -1868,61 +1868,52 @@
             transform: scaleX(1);
         }
 
-        /* Snappy Cursor Aura & Tactile Ring (< 1s response) */
-        #cursor-aura {
-            position: fixed;
-            width: 240px; height: 240px;
-            border-radius: 50%;
+        /* === CARD SPOTLIGHT (LINEAR/VERCEL STYLE) & MAGNETIC BUTTONS === */
+        .card, .pcard, .skill-glass-card, .pub-card-interactive, .academic-card-box, .contact-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .card::after, .pcard::after, .skill-glass-card::after, .pub-card-interactive::after, .academic-card-box::after, .contact-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
             pointer-events: none;
-            z-index: 9998;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(225, 29, 72, 0.14) 0%, transparent 70%);
             opacity: 0;
             transition: opacity 0.25s ease;
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(225, 29, 72, 0.14), transparent 70%);
+            z-index: 1;
         }
-        [data-theme="light"] #cursor-aura {
-            background: radial-gradient(circle, rgba(136, 19, 55, 0.09) 0%, transparent 70%);
+        [data-theme="light"] .card::after,
+        [data-theme="light"] .pcard::after,
+        [data-theme="light"] .skill-glass-card::after,
+        [data-theme="light"] .pub-card-interactive::after,
+        [data-theme="light"] .academic-card-box::after,
+        [data-theme="light"] .contact-card::after {
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(136, 19, 55, 0.1), transparent 70%);
         }
-        #cursor-ring {
-            position: fixed;
-            width: 26px; height: 26px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(251, 113, 133, 0.65);
+        .card:hover::after, .pcard:hover::after, .skill-glass-card:hover::after, .pub-card-interactive:hover::after, .academic-card-box:hover::after, .contact-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Magnetic Buttons + Light Sheen */
+        .btn, .btn-resume, .nav-cta, .whatsapp-direct-btn, .pub-action-btn, .project-link-btn, .social-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        .btn::after, .whatsapp-direct-btn::after, .nav-cta::after, .btn-resume::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 55%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%) scale(1);
-            opacity: 0;
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.22s ease,
-                        background 0.22s ease,
-                        opacity 0.22s ease;
         }
-        [data-theme="light"] #cursor-ring {
-            border-color: rgba(136, 19, 55, 0.6);
-        }
-        #cursor-ring.is-active {
-            transform: translate(-50%, -50%) scale(1.65);
-            background: rgba(136, 19, 55, 0.08);
-            border-color: var(--cyan);
-        }
-        #cursor-ring.is-clicking {
-            transform: translate(-50%, -50%) scale(0.8);
-        }
-        @keyframes cursorTapPulse {
-            0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0.8; }
-            100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
-        }
-        .cursor-tap-ripple {
-            position: fixed;
-            width: 28px; height: 28px;
-            border-radius: 50%;
-            border: 2px solid var(--cyan);
-            pointer-events: none;
-            z-index: 9999;
-            animation: cursorTapPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @media (hover: none), (pointer: coarse) {
-            #cursor-aura, #cursor-ring, .cursor-tap-ripple { display: none !important; }
+        .btn:hover::after, .whatsapp-direct-btn:hover::after, .nav-cta:hover::after, .btn-resume:hover::after {
+            left: 140%;
         }
         @media (max-width: 900px) {
             .footer-inner {
@@ -1947,9 +1938,6 @@
 </head>
 
 <body>
-    <!-- Cursor Tactile Aura & Ring -->
-    <div id="cursor-aura"></div>
-    <div id="cursor-ring"></div>
 
     <!-- Scroll Progress -->
     <div id="scroll-progress"></div>
@@ -2860,48 +2848,26 @@
                 }, 2000);
             }
 
-            // Snappy Cursor Effect (< 1s response)
-            const aura = document.getElementById('cursor-aura');
-            const ring = document.getElementById('cursor-ring');
-            if (aura && ring && window.matchMedia('(hover: hover)').matches) {
-                let cx = -100, cy = -100, rx = -100, ry = -100;
-                document.addEventListener('mousemove', e => {
-                    cx = e.clientX;
-                    cy = e.clientY;
-                    aura.style.left = cx + 'px';
-                    aura.style.top = cy + 'px';
-                    aura.style.opacity = '1';
-                    ring.style.opacity = '1';
+            // 1. Card Spotlight Tracking + 3. Magnetic Buttons
+            if (window.matchMedia('(hover: hover)').matches) {
+                document.querySelectorAll('.card, .pcard, .skill-glass-card, .pub-card-interactive, .academic-card-box, .contact-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                    });
                 });
-                document.addEventListener('mouseleave', () => {
-                    aura.style.opacity = '0';
-                    ring.style.opacity = '0';
-                });
-                (function trackRing() {
-                    rx += (cx - rx) * 0.25;
-                    ry += (cy - ry) * 0.25;
-                    ring.style.left = rx + 'px';
-                    ring.style.top = ry + 'px';
-                    requestAnimationFrame(trackRing);
-                })();
-                const interactiveSelector = 'a, button, .card, .pcard, .skill-glass-card, .pub-card-interactive, .academic-card-box, .tag, .pcard-tag';
-                document.addEventListener('mouseover', e => {
-                    if (e.target.closest(interactiveSelector)) ring.classList.add('is-active');
-                });
-                document.addEventListener('mouseout', e => {
-                    if (e.target.closest(interactiveSelector)) ring.classList.remove('is-active');
-                });
-                document.addEventListener('mousedown', e => {
-                    ring.classList.add('is-clicking');
-                    const ripple = document.createElement('div');
-                    ripple.className = 'cursor-tap-ripple';
-                    ripple.style.left = e.clientX + 'px';
-                    ripple.style.top = e.clientY + 'px';
-                    document.body.appendChild(ripple);
-                    setTimeout(() => ripple.remove(), 500);
-                });
-                document.addEventListener('mouseup', () => {
-                    ring.classList.remove('is-clicking');
+
+                document.querySelectorAll('.btn, .btn-resume, .nav-cta, .whatsapp-direct-btn, .pub-action-btn, .project-link-btn, .social-btn').forEach(btn => {
+                    btn.addEventListener('mousemove', e => {
+                        const rect = btn.getBoundingClientRect();
+                        const dx = (e.clientX - rect.left - rect.width / 2) * 0.14;
+                        const dy = (e.clientY - rect.top - rect.height / 2) * 0.14;
+                        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = '';
+                    });
                 });
             }
         });
